@@ -92,6 +92,28 @@ export default class ProductControler {
         }
 
         try {
+            const { id }=req.params;
+            const updatedProduct=await product.findByIsAndUpdate{
+                id,
+                {$set: data},
+                {
+                    new: true,
+                    runValidators: true
+                }
+            );
+                if(!updatedProduct){
+                    return res.status(404).json({
+                        success:false,
+                        message:"Product not found"
+                    });
+                }
+                return res.status(202).json({
+                    success:true,
+                    message:"product updated successfully",
+                    data:updatedProduct
+                });
+                    
+            
             // TODO: update logic
         } catch (error) {
             res.status(500).json({
