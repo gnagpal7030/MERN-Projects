@@ -8,6 +8,7 @@ const router = express.Router();
 router.post("/admin/products", jwt, ProductControler.createProducts);
 router.delete("/admin/products/:id", jwt, ProductControler.deleteProduct);
 router.put("/admin/products", jwt, ProductControler.getProducts);
+router.patch("/admin/products",jwt, ProductControler.updateProduct);
 
 // User Routes
 router.get("/products", ProductControler.getProducts);

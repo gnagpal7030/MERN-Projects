@@ -92,7 +92,10 @@ export default class ProductControler {
         }
 
         try {
-            // TODO: update logic
+            const id = req.params.id; 
+            const updatedProduct = await product.findByIdAndUpdate(
+                id , data
+            );
         } catch (error) {
             res.status(500).json({
                 success: false,
