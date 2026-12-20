@@ -1,4 +1,4 @@
-import product from "../../models/product.js";
+import product from "../models/product.js";
 import mongoose from "mongoose";
 
 export default class ProductControler {
@@ -84,7 +84,7 @@ export default class ProductControler {
     static updateProduct = async (req, res) => {
         const { data } = req.body;
 
-        if (!data) {
+        if (!data || (data.length == 0)) {
             return res.status(400).json({
                 success: false,
                 messsage: "request body missing",
@@ -92,7 +92,28 @@ export default class ProductControler {
         }
 
         try {
-            // TODO: update logic
+
+            const productToUpdate = data[0];
+            const updatedProduct = await product.findByIdAndUpdate(productToUpdate.id,
+                {
+                    $set: {
+                        name: productToUpdate.name,
+                        description: productToUpdate.description,
+                        price: productToUpdate.price,
+                        image: productToUpdate.image,
+                    }
+                },
+                {
+                    returnDocument: 'after',
+                }
+            )
+
+            res.status(200).json({
+                success: true,
+                message: "resource updated successfully",
+                data: updatedProduct,
+            })
+
         } catch (error) {
             res.status(500).json({
                 success: false,

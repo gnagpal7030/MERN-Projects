@@ -14,7 +14,7 @@ export default (req, res, next) => {
         if (err) {
             return res.status(403).json({ message: 'Invalid or expired token' });
         }
-        req.decodedToken = decodedToken;
+        req.body.user_id = decodedToken.user_id;
         next();
     });
 } 
